@@ -1,175 +1,92 @@
-# DevCard — Interactive Developer Profile
+<h1 align="center">DevCard</h1>
 
-A responsive digital business card for Aman Yadav, Full Stack Developer. Explore project contributions, switch themes and try a small ticket inventory simulation.
+<p align="center">
+  <strong>Aman Yadav · Full Stack Developer</strong><br>
+  Explore the projects behind my skills, then try reserving the last ticket at an event.
+</p>
 
-![HTML5](https://img.shields.io/badge/HTML5-structure-E34F26) ![CSS3](https://img.shields.io/badge/CSS3-styling-264DE4) ![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-F7DF1E)
+<h3 align="center">
+  <a href="https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/">Launch live demo ↗</a>
+  &nbsp; · &nbsp;
+  <a href="https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#tickets">Try the ticket simulator</a>
+  &nbsp; · &nbsp;
+  <a href="TESTING.md">Test results</a>
+</h3>
 
-## Live demonstration
+<p align="center">
+  <a href="https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dark-mode.jpg">
+    <img src="assets/light-mode.jpg" width="72%" alt="Open DevCard on GitHub Pages. The desktop view shows Aman’s profile, project tabs and contact options.">
+  </picture></a>
+  <a href="https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#skills-heading"><img src="assets/mobile-view.jpg" width="24%" alt="Open the skill explorer. The phone layout shows the React.js contribution to Eventora."></a>
+</p>
 
-GitHub Pages is planned. The [proposed address](https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/) has not been deployed or verified.
+<p align="center"><sub>HTML · CSS · Vanilla JavaScript · Inline SVG · GitHub Pages</sub></p>
 
-## Application preview
+## Try it in 30 seconds
 
-![DevCard in light mode](assets/light-mode.jpg)
+1. **[Explore a project](https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#skills-heading).** Select **Node.js** to switch from Eventora to RideX. The description and source link change together. Use <kbd>←</kbd> and <kbd>→</kbd> to move between skills.
+2. **[Sell out the event](https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#tickets).** Expand **Try a Mini Demo** if needed. Click **Reserve one** five times. When the last ticket goes, the card disables the button. **Cancel one** reopens a spot.
+3. **Switch themes and reload.** The card remembers your theme when browser storage is available. All five tickets become available again.
 
-| Dark mode | Mobile view |
-| --- | --- |
-| ![Dark theme](assets/dark-mode.jpg) | ![Mobile profile](assets/mobile-view.jpg) |
+## How the ticket demo works
 
-## Project overview
+The simulator models a small part of [Eventora](https://github.com/aman07052005/Eventora--Event-Management-Booking-Platform-). It runs entirely in the browser and creates no real bookings.
 
-DevCard presents a focused professional profile with an interactive skill explorer, contact actions and a frontend-only inventory demo. The application lives in one HTML file and runs without installation.
+[![Two tickets reserved and three available. Open the simulator to try it.](assets/interactive-demo.jpg)](https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#tickets)
 
-## Key features
+**One number drives the interface.** The [inventory logic](https://github.com/aman07052005/DevCard-Interactive-Developer-Profile/blob/main/index.html#L446-L477) stores only the reservation count. It calculates `available = 5 - reserved` on every change, so the totals, ticket labels and button states stay in sync.
 
-| Feature | Behavior |
-| --- | --- |
-| Adaptive theme | Follows the system preference initially and remembers manual choices when storage is available. |
-| Skill explorer | Switches between three project contributions and their source links. |
-| Ticket simulation | Reserves, cancels and resets a five-ticket inventory. |
-| Contact card | Opens GitHub, LinkedIn and email links, copies the email and downloads a vCard. |
-| Accessibility | Keyboard-operated tabs, visible focus, status announcements and reduced-motion styling. |
+| Action | Available | Reserved | What changes |
+| --- | ---: | ---: | --- |
+| Start or reset | 5 | 0 | Cancel is disabled |
+| Reserve twice | 3 | 2 | Both actions are available |
+| Reserve the last three | 0 | 5 | Reserve is disabled and the card announces “Sold out” |
+| Cancel one | 1 | 4 | Reserve is available again |
 
-## Interactive skill explorer
+## Projects behind the skills
 
-![Node.js selected with the RideX contribution](assets/skill-explorer.jpg)
-
-| Skill | Project | Contribution |
+| Skill | Project source | My contribution |
 | --- | --- | --- |
-| React.js | [Eventora](https://github.com/aman07052005/Eventora--Event-Management-Booking-Platform-) | Responsive discovery, filtering, reusable components and dashboards |
-| Node.js | [RideX](https://github.com/aman07052005/RideX) | Backend APIs, ride requests and booking lifecycle management |
-| MongoDB | [Eventora](https://github.com/aman07052005/Eventora--Event-Management-Booking-Platform-) | Booking data, ticket inventory and reservations |
+| React.js | [Eventora](https://github.com/aman07052005/Eventora--Event-Management-Booking-Platform-) | Built event discovery, interactive filters and reusable dashboard components. |
+| Node.js | [RideX](https://github.com/aman07052005/RideX) | Implemented APIs for ride requests and booking status changes. |
+| MongoDB | [Eventora](https://github.com/aman07052005/Eventora--Event-Management-Booking-Platform-) | Managed booking records, ticket inventory and reservations. |
 
-These are the profile owner’s supplied project contributions. External availability of RideX should be confirmed before publication.
+<details>
+<summary><strong>See the Node.js tab and RideX source link</strong></summary>
 
-## Interactive ticket demonstration
+[![Node.js selected in the skill explorer with the RideX contribution and source link visible](assets/skill-explorer.jpg)](https://aman07052005.github.io/DevCard-Interactive-Developer-Profile/#skills-heading)
 
-![Ticket inventory with two reservations](assets/interactive-demo.jpg)
+</details>
 
-Expand **Try a Mini Demo** to reserve or cancel tickets. Reset restores five available tickets. The simulation keeps state in the page and has no database or backend concurrency guarantees.
+## Details worth trying
 
-## Technology stack
+- **Keyboard navigation.** With a skill tab focused, press <kbd>Home</kbd> or <kbd>End</kbd> to jump to the first or last skill. Visible focus indicators show where you are.
+- **Theme preferences.** The card follows your system settings until you make a choice. The theme switch still works if the browser blocks storage.
+- **Contact export.** Choose **Download contact** to generate a vCard locally, or **Copy email** for a quick introduction. A status message reports whether copying succeeded.
+- **Accessible feedback.** Ticket labels show availability in text as well as color. Live regions announce updates, and the interface respects reduced-motion preferences.
 
-Semantic HTML, CSS custom properties and media queries, inline SVG and vanilla JavaScript. React.js, Node.js and MongoDB describe the explored projects. DevCard itself has no framework, database, build step or runtime network dependencies.
+## Verification
 
-## Design decisions
+Local browser checks found no horizontal overflow at **nine viewport widths from 320 to 1920 px**. On GitHub Pages, checks covered theme persistence, skill switching, sellout, cancellation and reset.
 
-The identity header uses a restrained indigo palette and geometric artwork. The card is limited to 740px on desktop. Project details stay close to their skill controls, and the demo stays collapsed until requested.
+[Read the test cases and limitations](TESTING.md) · [Inspect the application source](index.html)
 
-## Light and dark themes
+<details>
+<summary><strong>Run locally</strong></summary>
 
-| Light | Dark |
-| --- | --- |
-| Pale grid background and white card | Deep background and dark card |
-| Indigo actions and teal accents | Lighter accents for dark surfaces |
+All application code lives in `index.html`. Open it directly in a browser, or run this command from the repository root with Python 3 to test over HTTP.
 
-The initial theme is set before rendering. Manual preferences are stored locally when browser storage is available.
-
-## Responsive design
-
-The layout uses a fluid card width, wrapping contact actions and compact skill controls on small screens. The page can scroll vertically when content needs more space.
-
-## Accessibility considerations
-
-The skill explorer supports arrow keys, Home and End. Native buttons, links and disclosure controls retain their keyboard behavior. Focus indicators, text state labels, live feedback and reduced-motion rules support different interaction preferences.
-
-## Project structure
-
-```text
-index.html
-README.md
-TESTING.md
-REPORT.md
-.gitignore
-assets/
-  light-mode.jpg
-  dark-mode.jpg
-  mobile-view.jpg
-  skill-explorer.jpg
-  interactive-demo.jpg
-```
-
-## Local installation and usage
-
-Open `index.html` in a modern browser. No package installation is required. For an HTTP preview, run the following from the project folder if Python is installed.
-
-```powershell
+```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then visit `http://127.0.0.1:8000/`. Stop the server with Ctrl+C.
+Visit [localhost](http://127.0.0.1:8000/) and stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd>. No packages, build step or API keys are required.
 
-## Testing and validation
+</details>
 
-See [TESTING.md](TESTING.md) for executed checks, limitations and remaining manual checks. Browser checks used a local HTTP server. Direct file navigation was blocked by the test browser’s policy. Lighthouse scores have not been measured.
+---
 
-The [implementation report](REPORT.md) covers the design review and interview discussion points.
+Built by [Aman Yadav](https://github.com/aman07052005) · [LinkedIn](https://www.linkedin.com/in/aman-yadav-937b88281/)
 
-## Technical challenges and solutions
-
-The original page had static skills and no inventory or contact features. A single bounded reservation count keeps the inventory consistent. Theme initialization and storage error handling preserve usability when persistence is unavailable. Clipboard failures fall back to the browser’s copy command and report failure if copying is unavailable.
-
-## Future improvements
-
-Verify the published site and external links after deployment. A manual screen-reader and zoom review would complement the keyboard and viewport checks.
-
-## Author
-
-Aman Yadav · Full Stack Developer · India  
-[GitHub](https://github.com/aman07052005) · [LinkedIn](https://www.linkedin.com/in/aman-yadav-937b88281/)
-
-## OpenAI Codex
-
-OpenAI Codex assisted with inspecting the original page, implementing the redesign, running checks and preparing this documentation. Screenshots were captured from the running application.
-
-## GitHub publication
-
-The intended repository is [DevCard-Interactive-Developer-Profile](https://github.com/aman07052005/DevCard-Interactive-Developer-Profile). Create an empty repository on GitHub first if it does not exist. Review the public contact information before pushing.
-
-Run these PowerShell commands from the project folder. Inspect each result before continuing.
-
-```powershell
-git --version
-git status --short --branch
-git remote -v
-```
-
-If Git reports that this is not a repository, initialize it.
-
-```powershell
-git init -b main
-```
-
-Stage only the publication files and review the staged changes.
-
-```powershell
-git add -- index.html README.md TESTING.md REPORT.md .gitignore assets/light-mode.jpg assets/dark-mode.jpg assets/mobile-view.jpg assets/skill-explorer.jpg assets/interactive-demo.jpg
-git diff --cached --stat
-git diff --cached
-git commit -m "Build interactive DevCard developer profile"
-```
-
-If no `origin` remote exists, add it. If one exists, inspect its URL and stop to resolve any mismatch before pushing.
-
-```powershell
-git remote -v
-git remote add origin https://github.com/aman07052005/DevCard-Interactive-Developer-Profile.git
-git branch --show-current
-```
-
-For a newly initialized `main` branch, push when ready to publish.
-
-```powershell
-git push -u origin main
-```
-
-For an existing repository, review its branch and history before choosing a push destination. Do not force push.
-
-### Activate GitHub Pages
-
-1. Open the repository’s **Settings → Pages**.
-2. Under **Build and deployment**, select **Deploy from a branch**.
-3. Choose **main** and **/(root)**, then save.
-4. Wait for deployment, select **Visit site** and verify the page. Update the live link above only after verification.
-
-See [GitHub’s publishing source documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+OpenAI Codex assisted with implementation, testing and documentation.
